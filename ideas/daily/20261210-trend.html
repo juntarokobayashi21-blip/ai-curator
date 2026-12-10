@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIキュレーター | 2026-12-10</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", sans-serif;
+  background: #f0f2f5;
+  color: #1f2937;
+  line-height: 1.65;
+  padding-bottom: 3em;
+}
+
+/* ─ ヘッダー ─ */
+.site-header {
+  background: #0d0b1e;
+  background-image:
+    radial-gradient(ellipse at 15% 60%, rgba(99,102,241,.35) 0%, transparent 55%),
+    radial-gradient(ellipse at 85% 20%, rgba(139,92,246,.25) 0%, transparent 50%);
+  padding: 2em 1em 1.75em;
+  position: relative;
+  overflow: hidden;
+}
+.site-header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255,255,255,.07) 1px, transparent 1px);
+  background-size: 22px 22px;
+  pointer-events: none;
+}
+.header-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 680px;
+  margin: 0 auto;
+}
+.header-eyebrow {
+  font-size: .68em;
+  font-weight: 600;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: rgba(167,139,250,.85);
+  margin-bottom: .6em;
+}
+.header-brand {
+  font-size: 2.1em;
+  font-weight: 800;
+  letter-spacing: -.02em;
+  line-height: 1;
+  margin-bottom: .45em;
+}
+.brand-ai {
+  background: linear-gradient(90deg, #a78bfa, #60a5fa);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-right: .04em;
+}
+.brand-name {
+  color: #fff;
+}
+.header-tagline {
+  font-size: .8em;
+  color: rgba(255,255,255,.4);
+  margin-bottom: 1.1em;
+  letter-spacing: .01em;
+}
+.header-date {
+  display: inline-flex;
+  align-items: center;
+  gap: .4em;
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.13);
+  color: rgba(255,255,255,.75);
+  font-size: .75em;
+  padding: .35em 1em;
+  border-radius: 99px;
+  letter-spacing: .04em;
+}
+
+/* ─ 統計バー ─ */
+.stats-bar {
+  background: #fff;
+  border-bottom: 1px solid #e5e7eb;
+  padding: .6em 1em;
+  font-size: .8em;
+  color: #6b7280;
+  display: flex;
+  gap: .5em;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.stat { display: flex; align-items: center; gap: .3em; }
+.stat-star  { color: #f59e0b; font-weight: 700; }
+.stat-star2 { color: #94a3b8; font-weight: 700; }
+.stat-sep   { color: #d1d5db; }
+
+/* ─ コンテンツ ─ */
+.content { max-width: 680px; margin: 0 auto; padding: 1em; }
+
+/* ─ サマリー ─ */
+.summary-box {
+  display: flex;
+  gap: .75em;
+  background: #eef2ff;
+  border: 1px solid #c7d2fe;
+  border-radius: 12px;
+  padding: 1em;
+  margin-bottom: 1.5em;
+  font-size: .9em;
+  color: #3730a3;
+  line-height: 1.75;
+}
+.summary-icon { font-size: 1.4em; flex-shrink: 0; padding-top: .05em; }
+
+/* ─ セクション見出し ─ */
+.section-heading {
+  display: flex;
+  align-items: center;
+  gap: .5em;
+  margin: 1.75em 0 .85em;
+  font-size: .95em;
+  font-weight: 700;
+  color: #374151;
+}
+.section-heading .count {
+  background: #e5e7eb;
+  color: #6b7280;
+  font-size: .75em;
+  font-weight: 600;
+  padding: 1px 8px;
+  border-radius: 99px;
+}
+
+/* ─ ★★★ カード ─ */
+.card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 1em 1em 1em 1.1em;
+  margin-bottom: .85em;
+  box-shadow: 0 1px 4px rgba(0,0,0,.08), 0 4px 12px rgba(0,0,0,.04);
+  transition: box-shadow .15s;
+  display: flex;
+  gap: .85em;
+  align-items: flex-start;
+}
+.card:hover { box-shadow: 0 2px 8px rgba(0,0,0,.12), 0 6px 20px rgba(0,0,0,.06); }
+.card-body { flex: 1; min-width: 0; }
+.card-img-wrap {
+  flex-shrink: 0;
+  width: 120px;
+  height: 120px;
+  border-radius: 8px;
+  overflow: hidden;
+  align-self: flex-start;
+}
+.card-img {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  display: block;
+}
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: .5em;
+  margin-bottom: .5em;
+}
+.star-badge {
+  font-size: .7em;
+  color: #f59e0b;
+  font-weight: 700;
+  letter-spacing: -.5px;
+}
+.card-title {
+  font-size: 1em;
+  font-weight: 700;
+  margin-bottom: .35em;
+  line-height: 1.45;
+}
+.card-title a { color: #111827; text-decoration: none; }
+.card-title a:hover { color: #4f46e5; text-decoration: underline; }
+.card-source {
+  font-size: .75em;
+  color: #9ca3af;
+  margin-bottom: .55em;
+}
+.card-comment {
+  font-size: .875em;
+  color: #4b5563;
+  line-height: 1.7;
+  padding-top: .55em;
+  border-top: 1px solid #f3f4f6;
+}
+
+/* ─ ★★ リスト ─ */
+.s2-list { list-style: none; }
+.s2-item {
+  background: #fff;
+  border-radius: 10px;
+  padding: .8em 1em .8em 1.1em;
+  margin-bottom: .5em;
+  box-shadow: 0 1px 3px rgba(0,0,0,.06);
+}
+.s2-title {
+  display: block;
+  font-size: .92em;
+  font-weight: 600;
+  color: #1f2937;
+  text-decoration: none;
+  margin-bottom: .35em;
+  line-height: 1.45;
+}
+.s2-title:hover { color: #4f46e5; text-decoration: underline; }
+.s2-meta {
+  display: flex;
+  align-items: center;
+  gap: .4em;
+  flex-wrap: wrap;
+}
+.s2-source { font-size: .75em; color: #9ca3af; }
+
+/* ─ ★ その他 ─ */
+.s1-list { list-style: none; }
+.s1-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: .75em;
+  padding: .55em 0;
+  border-bottom: 1px solid #e5e7eb;
+  font-size: .85em;
+}
+.s1-item a { color: #374151; text-decoration: none; flex: 1; }
+.s1-item a:hover { color: #4f46e5; text-decoration: underline; }
+.s1-meta {
+  display: flex;
+  align-items: center;
+  gap: .3em;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.s1-source { font-size: .7em; color: #9ca3af; }
+
+a { color: #4f46e5; }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-eyebrow">✦ Daily Tech Digest</div>
+    <div class="header-brand">
+      <span class="brand-ai">AI</span><span class="brand-name">キュレーター</span>
+    </div>
+    <div class="header-tagline">テクノロジーのトレンドを毎朝AIが収集・評価</div>
+    <div class="header-date">📅 2026-12-10</div>
+  </div>
+</header>
+
+<div class="stats-bar"><span class="stat"><span class="stat-star">★★★</span> 注目 4件</span><span class="stat-sep">·</span><span class="stat"><span class="stat-star2">★★</span> 気になる 36件</span><span class="stat-sep">·</span><span class="stat">その他 2件</span></div>
+
+<div class="content">
+  <div class="summary-box"><div class="summary-icon">📋</div><div>本日は4件の注目記事を収集しました。AI開発関連が3件と最多で、「ローカルLLMに「システム障害の一次対応…」、「個人開発したOSSが、知らないうちにOp…」などが話題です。次いでビジネス動向（1件）が続きます。気になる記事をチェックしてみてください。</div></div>
+
+  <div class="section-heading">★★★ 注目記事 <span class="count">4</span></div>
+  <div class="card" style="border-left:4px solid #4f46e5"><div class="card-body"><div class="card-header"><span class="star-badge">★★★</span><span style="background:#4f46e5;color:#fff;padding:3px 10px;border-radius:99px;font-size:.72em;font-weight:600;letter-spacing:.02em">AI開発</span></div><div class="card-title"><a href="https://zenn.dev/nttdata_tech/articles/9744e5e2b1a540">ローカルLLMに「システム障害の一次対応」を任せられるか？</a></div><div class="card-source">Zenn</div><div class="card-comment">日本人エンジニアによるAI開発の実践的な解説記事。<br>実際の開発経験をもとに書かれており、コードや具体例が豊富で手を動かしながら学べる内容になっている可能性が高い。</div></div><a href="https://zenn.dev/nttdata_tech/articles/9744e5e2b1a540" class="card-img-wrap" tabindex="-1"><img class="card-img" src="https://res.cloudinary.com/zenn/image/upload/s--UnRAqq-5--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:%25E3%2583%25AD%25E3%2583%25BC%25E3%2582%25AB%25E3%2583%25ABLLM%25E3%2581%25AB%25E3%2580%258C%25E3%2582%25B7%25E3%2582%25B9%25E3%2583%2586%25E3%2583%25A0%25E9%259A%259C%25E5%25AE%25B3%25E3%2581%25AE%25E4%25B8%2580%25E6%25AC%25A1%25E5%25AF%25BE%25E5%25BF%259C%25E3%2580%258D%25E3%2582%2592%25E4%25BB%25BB%25E3%2581%259B%25E3%2582%2589%25E3%2582%258C%25E3%2582%258B%25E3%2581%258B%25EF%25BC%259F%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_34:Teruya%2520Inoue%2Cx_220%2Cy_108/bo_3px_solid_rgb:d6e3ed%2Cg_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyL2Q1ZjRhYzE4MTIuanBlZw==%2Cr_20%2Cw_90%2Cx_92%2Cy_102/g_south_west%2Ch_34%2Cl_default:og-publication-pro-mark-xcosax%2Cw_34%2Cx_217%2Cy_158/co_rgb:6e7b85%2Cg_south_west%2Cl_text:notosansjp-medium.otf_30:NTT%2520DATA%2520TECH%2Cx_255%2Cy_160/bo_4px_solid_white%2Cg_south_west%2Ch_50%2Cl_fetch:aHR0cHM6Ly96ZW5uLWRldi5naXRodWIuaW8vZGVmYXVsdC1hdmF0YXJzL2RhcmsvaS5wbmc=%2Cr_max%2Cw_50%2Cx_139%2Cy_84/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE" alt="" loading="lazy" onerror="this.remove()"></a></div><div class="card" style="border-left:4px solid #4f46e5"><div class="card-body"><div class="card-header"><span class="star-badge">★★★</span><span style="background:#4f46e5;color:#fff;padding:3px 10px;border-radius:99px;font-size:.72em;font-weight:600;letter-spacing:.02em">AI開発</span></div><div class="card-title"><a href="https://zenn.dev/harumikun/articles/9b0af8c027cc2d">個人開発したOSSが、知らないうちにOpenAIの研究論文で使われていた話</a></div><div class="card-source">Zenn</div><div class="card-comment">日本人エンジニアによるAI開発の実践的な解説記事。<br>実際の開発経験をもとに書かれており、コードや具体例が豊富で手を動かしながら学べる内容になっている可能性が高い。</div></div><a href="https://zenn.dev/harumikun/articles/9b0af8c027cc2d" class="card-img-wrap" tabindex="-1"><img class="card-img" src="https://res.cloudinary.com/zenn/image/upload/s--fDqT3tE2--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:%25E5%2580%258B%25E4%25BA%25BA%25E9%2596%258B%25E7%2599%25BA%25E3%2581%2597%25E3%2581%259FOSS%25E3%2581%258C%25E3%2580%2581%25E7%259F%25A5%25E3%2582%2589%25E3%2581%25AA%25E3%2581%2584%25E3%2581%2586%25E3%2581%25A1%25E3%2581%25ABOpenAI%25E3%2581%25AE%25E7%25A0%2594%25E7%25A9%25B6%25E8%25AB%2596%25E6%2596%2587%25E3%2581%25A7%25E4%25BD%25BF%25E3%2582%258F%25E3%2582%258C%25E3%2581%25A6%25E3%2581%2584%25E3%2581%259F%25E8%25A9%25B1%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:%25E3%2583%258F%25E3%2583%25AB%25E3%2583%259F%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyLzk3MjJkZGRjYjMuanBlZw==%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE" alt="" loading="lazy" onerror="this.remove()"></a></div><div class="card" style="border-left:4px solid #4f46e5"><div class="card-body"><div class="card-header"><span class="star-badge">★★★</span><span style="background:#4f46e5;color:#fff;padding:3px 10px;border-radius:99px;font-size:.72em;font-weight:600;letter-spacing:.02em">AI開発</span></div><div class="card-title"><a href="https://zenn.dev/dalab/articles/574b7fd4c42313">ミドルレンジGPUで動くローカルLLMは、1年でどこまで賢くなったか</a></div><div class="card-source">Zenn</div><div class="card-comment">日本人エンジニアによるAI開発の実践的な解説記事。<br>実際の開発経験をもとに書かれており、コードや具体例が豊富で手を動かしながら学べる内容になっている可能性が高い。</div></div><a href="https://zenn.dev/dalab/articles/574b7fd4c42313" class="card-img-wrap" tabindex="-1"><img class="card-img" src="https://res.cloudinary.com/zenn/image/upload/s--BTe5PEwP--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:%25E3%2583%259F%25E3%2583%2589%25E3%2583%25AB%25E3%2583%25AC%25E3%2583%25B3%25E3%2582%25B8GPU%25E3%2581%25A7%25E5%258B%2595%25E3%2581%258F%25E3%2583%25AD%25E3%2583%25BC%25E3%2582%25AB%25E3%2583%25ABLLM%25E3%2581%25AF%25E3%2580%25811%25E5%25B9%25B4%25E3%2581%25A7%25E3%2581%25A9%25E3%2581%2593%25E3%2581%25BE%25E3%2581%25A7%25E8%25B3%25A2%25E3%2581%258F%25E3%2581%25AA%25E3%2581%25A3%25E3%2581%259F%25E3%2581%258B%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_34:akagawa%2Cx_220%2Cy_108/bo_3px_solid_rgb:d6e3ed%2Cg_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyL2Y4MmEwNzVhNjAuanBlZw==%2Cr_20%2Cw_90%2Cx_92%2Cy_102/co_rgb:6e7b85%2Cg_south_west%2Cl_text:notosansjp-medium.otf_30:DAL%2520Tech%2520Blog%2Cx_220%2Cy_160/bo_4px_solid_white%2Cg_south_west%2Ch_50%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyL2Q3MzYzMjYwZjIuanBlZw==%2Cr_max%2Cw_50%2Cx_139%2Cy_84/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE" alt="" loading="lazy" onerror="this.remove()"></a></div><div class="card" style="border-left:4px solid #7c3aed"><div class="card-body"><div class="card-header"><span class="star-badge">★★★</span><span style="background:#7c3aed;color:#fff;padding:3px 10px;border-radius:99px;font-size:.72em;font-weight:600;letter-spacing:.02em">ビジネス動向</span></div><div class="card-title"><a href="https://news.google.com/rss/articles/CBMiYkFVX3lxTE5fU3JGVUZuWlA5SE1nSW1aNHc4bUxLVUlSajlLN3FJdXdtMlBsRElQNzBRZmFnQTY4S0lWbEhoWGxMT3EwVnllSDEwYjlHOHFyQUJjd1RhZEZ5VnBMQnItYVJR?oc=5">宿泊・飲食業界の知られざる雄、Plan・Do・See 初任給は33万円 異色の人的資本経営 - 日経ビジネス電子版</a></div><div class="card-source">GoogleNews(Business)</div><div class="card-comment">ビジネス動向分野の注目記事。<br>実務や最新動向を把握するうえで参考になる内容が含まれている。<br>気になるキーワードがあれば詳しく読んでみよう。</div></div><a href="https://news.google.com/rss/articles/CBMiYkFVX3lxTE5fU3JGVUZuWlA5SE1nSW1aNHc4bUxLVUlSajlLN3FJdXdtMlBsRElQNzBRZmFnQTY4S0lWbEhoWGxMT3EwVnllSDEwYjlHOHFyQUJjd1RhZEZ5VnBMQnItYVJR?oc=5" class="card-img-wrap" tabindex="-1"><img class="card-img" src="https://lh3.googleusercontent.com/J6_coFbogxhRI9iM864NL_liGXvsQp2AupsKei7z0cNNfDvGUmWUy20nuUhkREQyrpY4bEeIBuc=s0-w300" alt="" loading="lazy" onerror="this.remove()"></a></div>
+
+  <div class="section-heading">★★ 気になる記事 <span class="count">36</span></div>
+  <ul class="s2-list"><li class="s2-item" style="border-left:3px solid #6b728040"><a class="s2-title" href="https://geekspin.co/apple-tests-locking-iphone-apps-over-missed-device-payments/">Apple tests locking iPhone apps over missed device payments</a><div class="s2-meta"><span class="s2-source">HN</span><span style="background:#6b7280;color:#fff;padding:3px 10px;border-radius:99px;font-size:.72em;font-weight:600;letter-spacing:.02em">自動運転</span></div></li><li class="s2-item" style="border-left:3px solid #4f46e540"><a class="s2-title" href="https://ollyconn.com/2026/05/27/unbricking-six-google-wifi-pucks/">Unbricking six Google WiFi pucks for $7, by rubberducking Claude past every wall</a><div class="s2-meta"><span class="s2-source">HN</span><span style="background:#4f46e5;color:#fff;padding:3px 10px;border-radius:99px;font-size:.72em;font-weight:600;letter-spacing:.02em">AI開発</span></div></li><li class="s2-item" style="border-left:3px solid #4f46e540"><a class="s2-title" href="https://github.com/apple-aiml-research/ml-simplefold">Simplefold2: Efficient Biomolecular Co-Folding with Transformers</a><div class="s2-meta"><span class="s2-source">HN</span><span style="background:#4f46e5;color:#fff;padding:3px 10px;border-radius:99px;font-size:.72em;font-weight:600;letter-spacing:.02em">AI開発</span></div></li><li class="s2-item" style="border-left:3px solid #4f46e540"><a class="s2-title" href="https://sarajacobs.house.gov/imo/media/doc/safe_ai_act.pdf">A bill to provide for federal oversight of frontier AI [pdf]</a><div class="s2-meta"><span class="s2-source">HN</span><span style="background:#4f46e5;color:#fff;padding:3px 10px;border-radius:99px;font-size:.72em;font-weight:600;letter-spacing:.02em">AI開発</span></div></li><li class="s2-item" style="border-left:3px solid #4f46e540"><a class="s2-title" href="https://github.com/facebookresearch/universal-brain">Meta's Universal Brain Model: one encoder for five brain devices, 113k hours</a><div class="s2-meta"><span class="s2-source">HN</span><span style="background:#4f46e5;color:#fff;padding:3px 10px;border-radius:99px;font-size:.72em;font-weight:600;letter-spacing:.02em">AI開発</span></div></li><li class="s2-item" style="border-left:3px solid #dc262640"><a class="s2-title" href="https://www.fortiguard.com/psirt/FG-IR-26-290">Fortinet confirms FortiManager auth bypass exploited in the wild (CVSS 9.6)</a><div class="s2-meta"><span class="s2-source">HN</span><span style="background:#dc2626;color:#fff;padding:3px 10px;border-radius:99px;font-size:.72em;font-weight:600;letter-spacing:.02em">セキュリティ</span></div></li><li class="s2-item" style="border-left:3px solid #4f46e540"><a class="s2-title" href="https://lamag.com/technology/hidden-oil-wells/">Oil Wells Hidden in Plain Sight in L.A</a><div class="s2-meta"><span class="s2-source">HN</span><span style="background:#4f46e5;color:#fff;padding:3px 10px;border-radius:99px;font-size:.72em;font-weight:600;letter-spacing:.02em">AI開発</span></div></li><li class="s2-item" style="border-left:3px solid #4f46e540"><a class="s2-title" href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-code-inj-8zUTerfW">Cisco Secure Email Gateway: unauthenticated root RCE under active exploitation</a><div class="s2-meta"><span class="s2-source">HN</span><span style="background:#4f46e5;color:#fff;padding:3px 10px;border-radius:99px;font-size:.72em;font-weight:600;letter-spacing:.02em">AI開発</span></div></li><li class="s2-item" style="border-left:3px solid #4f46e540"><a class="s2-title" href="https://oaklandside.org/2026/12/04/after-oakland-installed-classroom-air-purifiers-kids-missed-less-school/">After Oakland installed classroom air purifiers, kids missed less school</a><div class="s2-meta"><span class="s2-source">HN</span><span style="background:#4f46e5;color:#fff;padding:3px 10px;border-radius:99px;font-size:.72em;font-weight:600;letter-spacing:.02em">AI開発</span></div></li><li class="s2-item" style="border-left:3px solid #4f46e540"><a class="s2-title" href="https://zenn.dev/levtech/articles/how-to-write-zenn-at-2026-11">生成AIを使ってちゃんとテックブログを書く</a><div class="s2-meta"><span class="s2-source">Zenn</span><span style="background:#4f46e5;color:#fff;padding:3px 10px;border-radius:99px;font-size:.72em;font-weight:600;letter-spacing:.02em">AI開発</span></div></li><li class="s2-item" style="border-left:3px solid #4f46e540"><a class="s2-title" href="https://zenn.dev/digitalio/articles/9786ab7bf02e9d">AIに本当に奪ってほしい仕事をやらせる - Jev触ってみた</a><div class="s2-meta"><span class="s2-source">Zenn</span><span style="background:#4f46e5;color:#fff;padding:3px 10px;border-radius:99px;font-size:.72em;font-weight:600;letter-spacing:.02em">AI開発</span></div></li><li class="s2-item" style="border-left:3px solid #4f46e540"><a class="s2-title" href="https://zenn.dev/morikauche/articles/200afa8ab676ee">完全にAIに実装を任せるようになるまで</a><div class="s2-meta"><span class="s2-source">Zenn</span><span style="background:#4f46e5;color:#fff;padding:3px 10px;border-radius:99px;font-size:.72em;font-weight:600;letter-spacing:.02em">AI開発</span></div></li><li class="s2-item" style="border-left:3px solid #4f46e540"><a class="s2-title" href="https://zenn.dev/litalico/articles/5e5ee73ec2815d">仕様書なしのVue 2→3移行で、AIにリグレッションテストまで作ってもらった話</a><div class="s2-meta"><span class="s2-source">Zenn</span><span style="background:#4f46e5;color:#fff;padding:3px 10px;border-radius:99px;font-size:.72em;font-weight:600;letter-spacing:.02em">AI開発</span></div></li><li class="s2-item" style="border-left:3px solid #4f46e540"><a class="s2-title" href="https://zenn.dev/kmiki/books/bqml-mlops-book">BQMLではじめる機械学習・MLOps入門</a><div class="s2-meta"><span class="s2-source">Zenn</span><span style="background:#4f46e5;color:#fff;padding:3px 10px;border-radius:99px;font-size:.72em;font-weight:600;letter-spacing:.02em">AI開発</span></div></li><li class="s2-item" style="border-left:3px solid #4f46e540"><a class="s2-title" href="https://zenn.dev/trustdock/articles/625fb31b1cf4df">AI開発時代に「モバイルエンジニア」という職種は本当に不要なのか？</a><div class="s2-meta"><span class="s2-source">Zenn</span><span style="background:#4f46e5;color:#fff;padding:3px 10px;border-radius:99px;font-size:.72em;font-weight:600;letter-spacing:.02em">AI開発</span></div></li><li class="s2-item" style="border-left:3px solid #d9770640"><a class="s2-title" href="https://zenn.dev/finatext/articles/a6d0bed1c06f90">ハーネスエンジニアリングの定義を知っておこう</a><div class="s2-meta"><span class="s2-source">Zenn</span><span style="background:#d97706;color:#fff;padding:3px 10px;border-radius:99px;font-size:.72em;font-weight:600;letter-spacing:.02em">キャリア/転職</span></div></li><li class="s2-item" style="border-left:3px solid #4f46e540"><a class="s2-title" href="https://news.google.com/rss/articles/CBMiakFVX3lxTE5KOEFHOEkxR2hQZWNxNG52NGh3SnpuSUNTOUt5MFFTZE5JTzFoQWhxUF9lbV81Y2JjZk5mcm1YSzhlMU1rUS1YamdvTnpnU0UzT0JnSlJlS002UmJwdDl1ZUxoaWthaXlWbEE?oc=5">会話型AIロボット・Pophie VIP先行イベントを実施 - PR TIMES</a><div class="s2-meta"><span class="s2-source">GoogleNews(IT)</span><span style="background:#4f46e5;color:#fff;padding:3px 10px;border-radius:99px;font-size:.72em;font-weight:600;letter-spacing:.02em">AI開発</span></div></li><li class="s2-item" style="border-left:3px solid #4f46e540"><a class="s2-title" href="https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBvLXNHUlEtOGVScHF1S1c3SGxRVlUtX3l1eU5yRG1KYnBHZ3ZnR2lULUJJQ25yZldHek1TRDFmd1FrZXpnZFl1TDFNdG8yVmlBeEVfZW5ZYnJIUEU3R3U0TkhRTXlrcVk?oc=5">IT技術者は雇用の「調整弁」か、AIが壊す多重下請け構造の犠牲に - 日経クロステック</a><div class="s2-meta"><span class="s2-source">GoogleNews(IT)</span><span style="background:#4f46e5;color:#fff;padding:3px 10px;border-radius:99px;font-size:.72em;font-weight:600;letter-spacing:.02em">AI開発</span></div></li><li class="s2-item" style="border-left:3px solid #6b728040"><a class="s2-title" href="https://news.google.com/rss/articles/CBMib0FVX3lxTE9zXzNzZjFpcTQxZE5wV3I1eVN2cVhVSHFYalpRbHZaTDV5a2JGN3pWd2FEU0VxanNZV0FtbWh0UVdONDROMHE3WWNrRHZNWUNSbjhMR2NPMW9YakxBV2prY3FBeGFDMENOX0FERjdHWQ?oc=5">自動運転の5段階とレベル4の実用化：福田昭のデバイス通信（53） 2026年度版実装技術ロードマップ（16）（1/2 ページ） - EE Times Japan</a><div class="s2-meta"><span class="s2-source">GoogleNews(IT)</span><span style="background:#6b7280;color:#fff;padding:3px 10px;border-radius:99px;font-size:.72em;font-weight:600;letter-spacing:.02em">自動運転</span></div></li><li class="s2-item" style="border-left:3px solid #4f46e540"><a class="s2-title" href="https://news.google.com/rss/articles/CBMiogFBVV95cUxPd3kxVHl1TF9JeGhyNWxQc2JObTFZYTd6bXpYQ0lfS2xsNU5DMEJNemRsV2d2cUIyNndtQmNhbkNrRnFrUnBEOUZkUE1XUHFqM3dLcTU1cDFOZjl2TmxfNTlZUVZlM3Z0N2F5V3Y0V0ZGcm5uWVllUmJNampBcmNaTzJ3ZnFNWGd2LTVtZ0V6OUR1cXVsVDQxMy01WW94MEhpYmc?oc=5">オープンAI科学トップ、異例の「指標公開」の裏に強烈な危機感 - MITテクノロジーレビュー</a><div class="s2-meta"><span class="s2-source">GoogleNews(IT)</span><span style="background:#4f46e5;color:#fff;padding:3px 10px;border-radius:99px;font-size:.72em;font-weight:600;letter-spacing:.02em">AI開発</span></div></li><li class="s2-item" style="border-left:3px solid #4f46e540"><a class="s2-title" href="https://news.google.com/rss/articles/CBMiQkFVX3lxTFBReWFLMUJTa1Z4cjJpSUIwYnQ2bk1yTEF6bXM0UWdjd3V6aGRLenE0eGZKTWRPeTJqVGVsYldHN3h0Zw?oc=5">NECが新技術戦略､AI･宇宙など5領域注力…｢AIの社会実装と安全保障を強く打せ出せるのが当社の強み｣ - ニュースイッチ by 日刊工業新聞社</a><div class="s2-meta"><span class="s2-source">GoogleNews(IT)</span><span style="background:#4f46e5;color:#fff;padding:3px 10px;border-radius:99px;font-size:.72em;font-weight:600;letter-spacing:.02em">AI開発</span></div></li><li class="s2-item" style="border-left:3px solid #4f46e540"><a class="s2-title" href="https://news.google.com/rss/articles/CBMiakFVX3lxTFAwV2VTRGRnZEpSWU5nenIzdWNza1o4NG1oUzFnQkpmNFF5bkpZdVFWdWhPZkRjY1FTaG1zQlhRVGxza1AxalpIZ3hFSnlFVTJCcU1zQ2dQZnRETUpJUmtOUU5KY3Fwc2RhUWc?oc=5">Nothing、フラッグシップイヤホンの「Ear (note)」と「Essential」の新AI機能を発表 - PR TIMES</a><div class="s2-meta"><span class="s2-source">GoogleNews(IT)</span><span style="background:#4f46e5;color:#fff;padding:3px 10px;border-radius:99px;font-size:.72em;font-weight:600;letter-spacing:.02em">AI開発</span></div></li><li class="s2-item" style="border-left:3px solid #7c3aed40"><a class="s2-title" href="https://news.google.com/rss/articles/CBMiiwFBVV95cUxQTEZHRGVTX19ZeUROQlB6YklsX1JqWkQwd1FucmFEUlpzT3FQQlBNbWViWVpaalVwdDZpeTVLazVVeWt6WHZaZ2NTcTB0MHh4eFlzeThGaElmSDIwYWtQTmVOT0FfMWhqb2lXY0VhT0ZpMVhFTGRUb181ZWl0S2d3X3pveVUtTC03ODhz?oc=5">Fulkrum Interactive Technology Sdn. Bhd. | 海外有望企業情報 - J-Bridge：連携・協業のためのビジネスプラットフォーム - ジェトロ（日本貿易振興機構）</a><div class="s2-meta"><span class="s2-source">GoogleNews(IT)</span><span style="background:#7c3aed;color:#fff;padding:3px 10px;border-radius:99px;font-size:.72em;font-weight:600;letter-spacing:.02em">ビジネス動向</span></div></li><li class="s2-item" style="border-left:3px solid #4f46e540"><a class="s2-title" href="https://news.google.com/rss/articles/CBMisAFBVV95cUxOUGo2dXB6NjBfeVlMTS1Ba1lRWkhrandfWEFVeEZ4TmNNb1l1Q2hoazcxa0ZKdUF6dVdadFRyUVlrajV4aVFDUHR4X2ZlOWlSWEpyQWMwNUN1N3dxX3BHeDFjR0QxVE5CVGpmUDdjTFQ2U014V1lBeXVIVXFidURPNjdCWjNhS2VESnRtMWhfNnl4Y1EwcU9ZdzdXZFpOOFRZWm9KcUxiQTRXNkJuTHdNeQ?oc=5">「フィクション」とされた『AI 2027』、現実はどこまで迫ったか - MITテクノロジーレビュー</a><div class="s2-meta"><span class="s2-source">GoogleNews(IT)</span><span style="background:#4f46e5;color:#fff;padding:3px 10px;border-radius:99px;font-size:.72em;font-weight:600;letter-spacing:.02em">AI開発</span></div></li><li class="s2-item" style="border-left:3px solid #4f46e540"><a class="s2-title" href="https://news.google.com/rss/articles/CBMiX0FVX3lxTFBmRVIyTzRmTVhFTmttR1oxZUw3Wksway1sam02cFJTNldhaWxQYk4yWDhBRE1kOFg2QllKcDZaMEdOWm5DenR5Y2lEOXA1VEZ6WF9hdHV4eFhpQWlqU1ln?oc=5">マーチャント・バンカーズ、AI関連事業のシンガポールCHRONOS DATA TECHNOLOGYを子会社化 - コトラ（KOTORA）</a><div class="s2-meta"><span class="s2-source">GoogleNews(IT)</span><span style="background:#4f46e5;color:#fff;padding:3px 10px;border-radius:99px;font-size:.72em;font-weight:600;letter-spacing:.02em">AI開発</span></div></li><li class="s2-item" style="border-left:3px solid #d9770640"><a class="s2-title" href="https://news.google.com/rss/articles/CBMijAFBVV95cUxPeUNOa01wN09qUnh1UjRaSFhTNS1CeW81emZkYy1nLUNJU0lSc05PZDVTWm43ZFJOaGlpV2RpYnEzNWx1TkQzN1ZYNDJpY1JUYUJ1NzJjbVluUHdyVFdqYTNuZklCSnlXZXdYeFQ3Z1ZuZXQ1N1A5eFBWZG5mUktYZ3NnYlc3M2Vfamw3Ug?oc=5">エヌビディアに続きテック・コンサル界に激震…アクセンチュア米州CEO、同僚との秘密の関係で解雇 - Business Insider Japan</a><div class="s2-meta"><span class="s2-source">GoogleNews(Business)</span><span style="background:#d97706;color:#fff;padding:3px 10px;border-radius:99px;font-size:.72em;font-weight:600;letter-spacing:.02em">キャリア/転職</span></div></li><li class="s2-item" style="border-left:3px solid #4f46e540"><a class="s2-title" href="https://news.google.com/rss/articles/CBMiakFVX3lxTE9kRzRWZmZnM1pmbkJsdUZHblZ5NWNHaE0ybHNLQ19NRkY2bnBjcUlzcmhXLTU3cVprZDFxS2tsbG5JNkdHbXVkWVQxYWJzYi0tdWh6RWZMMUZla21iNmlZeVpmNWo2TXdXeEE?oc=5">「ビジネスアーキテクトとAIの関わり方 “AIのためのBA”と“BAのためのAI” 【2027年版】」ウェビナー開催（LTS主催） - PR TIMES</a><div class="s2-meta"><span class="s2-source">GoogleNews(Business)</span><span style="background:#4f46e5;color:#fff;padding:3px 10px;border-radius:99px;font-size:.72em;font-weight:600;letter-spacing:.02em">AI開発</span></div></li><li class="s2-item" style="border-left:3px solid #7c3aed40"><a class="s2-title" href="https://news.google.com/rss/articles/CBMickFVX3lxTFAwWERUbktfMEJ3NjRnZmpzQUdOQUh0b2g3b3o5UzVLUUUtLWZXZ2FXdjNUdmJHUTFLU1A1WG0tSk9McUpGbG1xYUZiQTBYLVQxQ19aT3dHRzFQOGZJN0hCbFMwRjUxa2NZVkRPTjl3ZGpXdw?oc=5">企業対抗の麻雀大会に36社200人参加 勝負と懇親会でビジネスの輪が広がる【詳細版】 - テレ朝NEWS</a><div class="s2-meta"><span class="s2-source">GoogleNews(Business)</span><span style="background:#7c3aed;color:#fff;padding:3px 10px;border-radius:99px;font-size:.72em;font-weight:600;letter-spacing:.02em">ビジネス動向</span></div></li><li class="s2-item" style="border-left:3px solid #6b728040"><a class="s2-title" href="https://news.google.com/rss/articles/CBMiW0FVX3lxTE1PNVVNbThKcGx5Q2R6VEpheGFTU3dIckZhT2I4b3lPMDhzU0Q2OElzcXVVNUUwS3Jyem9xRkpERk03SkZ6X0hlTEpEdEtVLWdkSklaNDFfMGRkQkk?oc=5">《イギリス流自動車ビジネス》ラディカル｢SR1 XXR｣試乗で実感､サーキット走行専用スポーツカーを作り続ける理由 - 東洋経済オンライン</a><div class="s2-meta"><span class="s2-source">GoogleNews(Business)</span><span style="background:#6b7280;color:#fff;padding:3px 10px;border-radius:99px;font-size:.72em;font-weight:600;letter-spacing:.02em">自動運転</span></div></li><li class="s2-item" style="border-left:3px solid #7c3aed40"><a class="s2-title" href="https://news.google.com/rss/articles/CBMiU0FVX3lxTFBPQ1dFQjZxaUJKWGhrNng0TmhrV2dhWUNBdnZLYXlSbm5oOTh2R3NUQ25pUW9BZGxFb0p4QkJxMWdiSlU3NFdaZTllbFJLeHo3NmRZ?oc=5">【観覧者募集中】「東北大学ビジネスアイデアコンテスト2026」を12月12日（土）に開催！ - 仙台経済新聞</a><div class="s2-meta"><span class="s2-source">GoogleNews(Business)</span><span style="background:#7c3aed;color:#fff;padding:3px 10px;border-radius:99px;font-size:.72em;font-weight:600;letter-spacing:.02em">ビジネス動向</span></div></li><li class="s2-item" style="border-left:3px solid #0891b240"><a class="s2-title" href="https://news.google.com/rss/articles/CBMiaEFVX3lxTE94MVRnNGczMWJheDZacFpzSl9pQ1Bkdy1vOGgxSzlOMVl6RzVRaGdBb1U5TkZqNEo0MGo0Nkx6aWlOMk5BOTNEY0ZDaHNsVFlvNDdTZTR4MnRPbWJsX3NXS2U5eFoxNU5E?oc=5">プレスリリース：Celonis、2026 Microsoft Japan Partner of the Year AwardsでBusiness Transformation-Marketplace アワードを受賞（PR TIMES） - 毎日新聞</a><div class="s2-meta"><span class="s2-source">GoogleNews(Business)</span><span style="background:#0891b2;color:#fff;padding:3px 10px;border-radius:99px;font-size:.72em;font-weight:600;letter-spacing:.02em">テクノロジー企業</span></div></li><li class="s2-item" style="border-left:3px solid #7c3aed40"><a class="s2-title" href="https://news.google.com/rss/articles/CBMiZ0FVX3lxTE8tMzR6a3J4Wjd2bnpTYkNrTlBOdGRaWmp2clM5cF9LRWNwR29BajZJQl83WDlISVBRcmRKZGhWWUNIYXhrYlMwb2lRckl6R3Y2MU1EMlJuN2V0Y0FUdGZUaS1zZjN6cWc?oc=5">CO2排出量取引の上限価格、欧州の3分の1の死角 輸出企業に「負担」発生も - 日経ビジネス電子版</a><div class="s2-meta"><span class="s2-source">GoogleNews(Business)</span><span style="background:#7c3aed;color:#fff;padding:3px 10px;border-radius:99px;font-size:.72em;font-weight:600;letter-spacing:.02em">ビジネス動向</span></div></li><li class="s2-item" style="border-left:3px solid #4f46e540"><a class="s2-title" href="https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1CTlVjdVVYdVppMVBLUjdNQ2ctZ2FoNWtHN25MdHFxWHZrUFY4UTRIZ1JjcEhfV2JOdDctX3pTYXdrRE5mVFNSQWQtVTdZb1pwc2pvRmprWjJlMVhYRGh4QUpZdW1fN2c?oc=5">フジクラはなぜ株価50倍になったのか AI時代をつかんだ改革と核融合への布石 - 日経ビジネス電子版</a><div class="s2-meta"><span class="s2-source">GoogleNews(Business)</span><span style="background:#4f46e5;color:#fff;padding:3px 10px;border-radius:99px;font-size:.72em;font-weight:600;letter-spacing:.02em">AI開発</span></div></li><li class="s2-item" style="border-left:3px solid #4f46e540"><a class="s2-title" href="https://news.google.com/rss/articles/CBMif0FVX3lxTFBiemVad3AzQUg1dkM1Xy1tVVNMWXQ1bW9ucVpJVlUzTy1SalVvdmVLSkNtTHBxSzBPcU42NTdBcENZUTNtY3hKTURUTjRtTHFwU1JiVmlsQmwtTm1sM3hsTWh3eXZ4TDVvZENaWEowdDRnR3JwMVl5azkzLXRoSzA?oc=5">東京大学 AI経営寄付講座―AI Business Insights 2027― - PwC</a><div class="s2-meta"><span class="s2-source">GoogleNews(Business)</span><span style="background:#4f46e5;color:#fff;padding:3px 10px;border-radius:99px;font-size:.72em;font-weight:600;letter-spacing:.02em">AI開発</span></div></li><li class="s2-item" style="border-left:3px solid #7c3aed40"><a class="s2-title" href="https://news.google.com/rss/articles/CBMia0FVX3lxTE5FQTFBNXVyY2NwMUF2UXU1aWhtWnZINFNONDNXOWxRU3lmay0zQlpQWG9FcGFOYTZxU2pMMDdpc0JaNThsbGgtVnBYU1R3R3hneHQ3dFBJNEJfNTVGVnB4U1UzcVlpcElNRlc0?oc=5">2026年12月10日:Performance Gen3の提供開始について - NTTドコモビジネス</a><div class="s2-meta"><span class="s2-source">GoogleNews(Business)</span><span style="background:#7c3aed;color:#fff;padding:3px 10px;border-radius:99px;font-size:.72em;font-weight:600;letter-spacing:.02em">ビジネス動向</span></div></li><li class="s2-item" style="border-left:3px solid #4f46e540"><a class="s2-title" href="https://news.google.com/rss/articles/CBMiY0FVX3lxTFBkZUdwMHYyTEtid1Q3RzJoU2VCOUdOZUtxQmc2MGhoSmNrN1RhQWZoUHVvU2hsaGtJbnY0SW8tZFMwNDVPMk9Hb2VjNjRYWE8yUXhfSk1FcC1oWlEteHVqalRqTQ?oc=5">生成AIで知財ビジネスマッチング、支援機関向けセミナー開催 - J-Net21[中小企業ビジネス支援サイト]</a><div class="s2-meta"><span class="s2-source">GoogleNews(Business)</span><span style="background:#4f46e5;color:#fff;padding:3px 10px;border-radius:99px;font-size:.72em;font-weight:600;letter-spacing:.02em">AI開発</span></div></li></ul>
+
+  <div class="section-heading">★ その他 <span class="count">2</span></div>
+  <ul class="s1-list"><li class="s1-item"><a href="https://zenn.dev/agent_grow/articles/c911ed17c98bae">Go言語+Dockerで家電を自動化してみた</a><span class="s1-meta"><span style="background:#4f46e5;color:#fff;padding:3px 10px;border-radius:99px;font-size:.72em;font-weight:600;letter-spacing:.02em">AI開発</span> <span class="s1-source">Zenn</span></span></li><li class="s1-item"><a href="https://news.google.com/rss/articles/CBMiVEFVX3lxTE5yRzBkWTJNaV93QjhxU3U1b0VYTENrMVJ0MVNGN01FS2hnQWVUbTluLUE3alFtS3VZVTc1M2ZYSXdReFQtejVqMERhREhRaWJaRXl5cQ?oc=5">業界の未来を共創する「HOTEL BUSINESS SUMMIT 2027」2027年1月7日開催 - HOTERES Digital</a><span class="s1-meta"><span style="background:#7c3aed;color:#fff;padding:3px 10px;border-radius:99px;font-size:.72em;font-weight:600;letter-spacing:.02em">ビジネス動向</span> <span class="s1-source">GoogleNews(Business)</span></span></li></ul>
+</div>
+
+</body>
+</html>
